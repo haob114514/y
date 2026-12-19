@@ -1,0 +1,2657 @@
+local userInputService = game:GetService("UserInputService")
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local debris = game:GetService("Debris")
+local coreGui = game:GetService("CoreGui")
+local v13 = game
+local players = v13:GetService("Players")
+local v14 = game
+local runService = v14:GetService("RunService")
+local v15 = game
+local soundService = v15:GetService("SoundService")
+local localPlayer = players.LocalPlayer
+local currentCamera = workspace.CurrentCamera
+local v16 = game
+local v17 = v16:GetService("Workspace")
+local ok, result = pcall(function()
+  local v18 = game
+  return loadstring(
+    v18:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua")
+  )()
+end)
+local findFirstChild, f3, f4, f5, f6, f7, f8, f9, f10, findFirstChild2, f11, getChildren,
+      notify, f12, getChildren2, getPlayers, f13, f14, f15, findFirstChild3, destroy, f16, f17,
+      f18, f19, f20, findFirstChild4, f21, f22, findFirstChild5, waitForChild, v20, v21, v22,
+      refs, f23, f24, v23, v24, f25, pickupCircle, esp, f26, bodyVelocity, bodyGyro, result2,
+      getPlayers2, v25, name, silentFOV, frame, uiStroke, frame2, textLabel, getPlayers3,
+      namecall, environment, v26, v27, f27, xiongMiaoRagebotFinalEdition
+
+if ok and result then
+  v20 = {
+    esp = true,
+    npcEsp = true,
+    fly = false,
+    flySpeed = 60,
+    noclip = false,
+    aimbot = false,
+    aimNpc = false,
+    aimSmooth = 0.15,
+    aimHead = true,
+    spin = false,
+    spinSpeed = 30,
+    infJump = false,
+    speed = false,
+    walkSpeed = 32,
+    hitTP = false,
+    antiCheat = true,
+    fov = 100,
+    hitbox = false,
+    hitboxScale = 2,
+    autoArrest = false,
+    arrestDistance = 30,
+    autoTase = false,
+    taseDistance = 35,
+    fastCycle = 0.01,
+    antiRagdoll = false,
+    antiFling = false,
+    fullbright = false,
+    noFog = false,
+    noRecoil = false,
+    noSpread = false,
+    bypassVoid = false,
+    antiTase = false,
+  }
+  v21 = {
+    enabled = false,
+    radius = 12,
+    circleColor = Color3.fromRGB(0, 140, 255),
+    showCircle = true,
+    interval = 0.15,
+  }
+  v22 = {
+    enabled = false,
+    fovRadius = 150,
+    teamCheck = true,
+    wallCheck = true,
+    aimPart = "Head",
+    showCircle = true,
+    circleColor = Color3.fromRGB(255, 50, 50),
+    showIndicator = true,
+    indicatorColor = Color3.fromRGB(0, 255, 100),
+    lockView = false,
+  }
+
+  function findFirstChild(object, p2)
+    if not object then
+      return nil
+    end
+
+    if p2 then
+      local head = object:FindFirstChild("Head")
+      local v28 = head
+
+      if not head then
+        local upperTorso = object:FindFirstChild("UpperTorso")
+        local humanoidRootPart = upperTorso or object:FindFirstChild("HumanoidRootPart")
+
+        v28 = humanoidRootPart
+      end
+
+      return v28
+    end
+
+    return object:FindFirstChild("HumanoidRootPart") or object:FindFirstChild("UpperTorso")
+      or object:FindFirstChild("Head")
+  end
+
+  function f3(p3, instance, p4)
+    local v29 = instance.Position - p3
+
+    if v29.Magnitude < 1 then
+      return true
+    end
+
+    local raycastParams = RaycastParams.new()
+    raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+
+    local filterDescendantsInstances = {}
+
+    for _, value in ipairs(p4 or {}) do
+      table.insert(filterDescendantsInstances, value)
+    end
+
+    table.insert(filterDescendantsInstances, instance.Parent)
+
+    raycastParams.FilterDescendantsInstances = filterDescendantsInstances
+    raycastParams.IgnoreWater = true
+
+    local ok2, result3 = pcall(function() return workspace:Raycast(p3, v29, raycastParams) end)
+
+    if not ok2 then
+      return false
+    end
+
+    return result3 == nil
+  end
+
+  function f4(p5)
+    if p5 == localPlayer then
+      return true
+    end
+
+    if p5.Team ~= nil and localPlayer.Team ~= nil and p5.Team == localPlayer.Team then
+      return true
+    end
+
+    local function getLower(localPlayer2)
+      if localPlayer2.Team and localPlayer2.Team.Name then
+        return localPlayer2.Team.Name:lower()
+      end
+
+      local team = localPlayer2:GetAttribute("Team") or localPlayer2:GetAttribute("Role")
+        or localPlayer2:GetAttribute("Class")
+      return team and tostring(team):lower() or ""
+    end
+
+    local lower = getLower(localPlayer)
+    local lower2 = getLower(p5)
+
+    if lower ~= "" and lower2 ~= "" and lower == lower2 then
+      return true
+    end
+
+    local function f28(text2)
+      local police = text2:find("police")
+      local v31 = police
+
+      if not police then
+        local cop = text2:find("cop")
+        local v32 = cop
+
+        if not cop then
+          local guard = text2:find("guard")
+          local v33 = guard
+
+          if not guard then
+            local officer = text2:find("officer")
+            local v34 = officer
+
+            if not officer then
+              local warden = text2:find("warden")
+              local v35 = warden
+
+              if not warden then
+                local swat = text2:find("swat")
+                local v36 = swat
+
+                if not swat then
+                  local sheriff = text2:find("sheriff")
+                  local deputy = sheriff or text2:find("deputy")
+
+                  v36 = deputy
+                end
+
+                v35 = v36
+              end
+
+              v34 = v35
+            end
+
+            v33 = v34
+          end
+
+          v32 = v33
+        end
+
+        v31 = v32
+      end
+
+      return v31
+    end
+
+    if f28(lower) and f28(lower2) then
+      return true
+    end
+
+    return false
+  end
+
+  function f5()
+    return userInputService.MouseBehavior == Enum.MouseBehavior.LockCenter
+      or userInputService.MouseBehavior == Enum.MouseBehavior.LockCurrentPosition
+  end
+
+  refs = {
+    enabled = false,
+    cooldown = 5,
+    countdown = 0,
+    currentTarget = nil,
+    state = "idle",
+  }
+
+  function f6(object2)
+    if object2 == localPlayer then
+      return true
+    end
+
+    local function getLower2(name2)
+      return name2 and tostring(name2):lower() or ""
+    end
+
+    local list = {}
+
+    if object2.Team and object2.Team.Name then
+      table.insert(list, getLower2(object2.Team.Name))
+    end
+
+    local team2 = object2:GetAttribute("Team")
+    local role = team2 or object2:GetAttribute("Role") or object2:GetAttribute("Class")
+    local role2 = role
+
+    if role2 then
+      table.insert(list, getLower2(role2))
+    end
+
+    for _, value2 in ipairs(list) do
+      local police2 = value2:find("police")
+      local v37 = police2
+
+      if not police2 then
+        local cop2 = value2:find("cop")
+        local v38 = cop2
+
+        if not cop2 then
+          local guard2 = value2:find("guard")
+          local v39 = guard2
+
+          if not guard2 then
+            local officer2 = value2:find("officer")
+            local v40 = officer2
+
+            if not officer2 then
+              local warden2 = value2:find("warden")
+              local v41 = warden2
+
+              if not warden2 then
+                local swat2 = value2:find("swat")
+                local v42 = swat2
+
+                if not swat2 then
+                  local sheriff2 = value2:find("sheriff")
+                  local deputy2 = sheriff2 or value2:find("deputy")
+
+                  v42 = deputy2
+                end
+
+                v41 = v42
+              end
+
+              v40 = v41
+            end
+
+            v39 = v40
+          end
+
+          v38 = v39
+        end
+
+        v37 = v38
+      end
+
+      if v37 then
+        return true
+      end
+    end
+
+    return false
+  end
+
+  function f16(lockView)
+    v22.lockView = lockView
+
+    if lockView then
+      userInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+      userInputService.MouseIconEnabled = false
+      currentCamera.CameraType = Enum.CameraType.Custom
+    else
+      userInputService.MouseBehavior = Enum.MouseBehavior.Default
+      userInputService.MouseIconEnabled = true
+    end
+  end
+
+  function f7()
+    if v22.lockView or f5() then
+      return Vector2.new(currentCamera.ViewportSize.X / 2, currentCamera.ViewportSize.Y / 2)
+    end
+
+    return userInputService:GetMouseLocation()
+  end
+
+  function f8(object3)
+    local list2 = {}
+
+    if object3.Team and object3.Team.Name then
+      table.insert(list2, object3.Team.Name:lower())
+    end
+
+    local team3 = object3:GetAttribute("Team") or object3:GetAttribute("Role")
+      or object3:GetAttribute("Class")
+
+    if team3 then
+      table.insert(list2, tostring(team3):lower())
+    end
+
+    for _, value3 in ipairs(list2) do
+      local criminal = value3:find("criminal")
+      local convict = criminal or value3:find("convict")
+
+      if convict then
+        return true
+      end
+    end
+
+    return false
+  end
+
+  function f23(object4)
+    if not object4 or not object4:IsA("Model") then
+      return false
+    end
+
+    if not object4:FindFirstChildOfClass("Humanoid") then
+      return false
+    end
+
+    if players:GetPlayerFromCharacter(object4) then
+      return false
+    end
+
+    if object4 == localPlayer.Character then
+      return false
+    end
+
+    return true
+  end
+
+  function f9(object5)
+    local list3 = {}
+
+    if object5.Team and object5.Team.Name then
+      table.insert(list3, object5.Team.Name:lower())
+    end
+
+    local team4 = object5:GetAttribute("Team")
+    local v43 = team4
+
+    if not team4 then
+      local role3 = object5:GetAttribute("Role")
+      local class = role3 or object5:GetAttribute("Class")
+
+      v43 = class
+    end
+
+    local v44 = v43
+
+    if v44 then
+      table.insert(list3, tostring(v44):lower())
+    end
+
+    for _, value4 in ipairs(list3) do
+      local prisoner = value4:find("prisoner")
+      local inmate = prisoner or value4:find("inmate")
+
+      if inmate then
+        return true
+      end
+    end
+
+    return false
+  end
+
+  local function f29(object6)
+    local list4 = {}
+
+    if object6.Team and object6.Team.Name then
+      table.insert(list4, object6.Team.Name:lower())
+    end
+
+    local team5 = object6:GetAttribute("Team")
+    local v45 = team5
+
+    if not team5 then
+      local role4 = object6:GetAttribute("Role")
+      local class2 = role4 or object6:GetAttribute("Class")
+
+      v45 = class2
+    end
+
+    local v46 = v45
+
+    if v46 then
+      table.insert(list4, tostring(v46):lower())
+    end
+
+    for _, value5 in ipairs(list4) do
+      local criminal2 = value5:find("criminal")
+      local v47 = criminal2
+
+      if not criminal2 then
+        local prisoner2 = value5:find("prisoner")
+        local v48 = prisoner2
+
+        if not prisoner2 then
+          local inmate2 = value5:find("inmate")
+          local convict2 = inmate2 or value5:find("convict")
+
+          v48 = convict2
+        end
+
+        v47 = v48
+      end
+
+      if v47 then
+        return true
+      end
+    end
+
+    return false
+  end
+
+  function f10(p6)
+    if p6 == localPlayer then
+      return false
+    elseif f24(p6) then
+      return true
+    elseif f4(p6) then
+      return false
+    end
+
+    if f6(p6) then
+      return false
+    end
+
+    return true
+  end
+
+  function findFirstChild2()
+    local character = localPlayer.Character
+    local humanoidRootPart2 = character and character:FindFirstChild("HumanoidRootPart")
+
+    return humanoidRootPart2
+  end
+
+  function f11(p7)
+    if f24(p7) then
+      return Color3.fromRGB(255, 0, 0)
+    elseif f6(p7) then
+      return Color3.fromRGB(0, 150, 255)
+    elseif f9(p7) then
+      return Color3.fromRGB(255, 255, 0)
+    end
+
+    if f8(p7) then
+      return Color3.fromRGB(255, 0, 0)
+    end
+
+    return Color3.fromRGB(255, 60, 60)
+  end
+
+  function f24(instance2)
+    if not instance2 or not instance2.Character then
+      return false
+    end
+
+    local character2 = instance2.Character
+
+    for _, value6 in ipairs(character2:GetDescendants()) do
+      if value6:IsA("TextLabel") or value6:IsA("TextBox") or value6:IsA("TextButton") then
+        local text3 = value6.Text
+        local v49 = text3
+
+        if text3 then
+          local find = value6.Text:find("违规")
+          local find2 = find
+
+          if not find then
+            local text4 = value6.Text
+            find2 = text4:find("通缉")
+          end
+
+          v49 = find2
+        end
+
+        if v49 then
+          return true
+        end
+      end
+
+      local stringValue = value6:IsA("StringValue")
+      local v50 = stringValue
+
+      if stringValue then
+        local value7 = value6.Value
+        local find3 = value7
+
+        if value7 then
+          local value8 = value6.Value
+          find3 = value8:find("违规")
+        end
+
+        v50 = find3
+      end
+
+      if v50 then
+        return true
+      end
+
+      if value6:IsA("ImageLabel") or value6:IsA("ImageButton") then
+        local lower3 = tostring(value6.Image):lower()
+        local angry = lower3:find("angry")
+        local v51 = angry
+
+        if not angry then
+          local wanted = lower3:find("wanted")
+          local v52 = wanted
+
+          if not wanted then
+            local rage = lower3:find("rage")
+            local v53 = rage
+
+            if not rage then
+              local mark = lower3:find("mark")
+              local violation = mark or lower3:find("violation")
+
+              v53 = violation
+            end
+
+            v52 = v53
+          end
+
+          v51 = v52
+        end
+
+        if v51 then
+          return true
+        end
+      end
+    end
+
+    for _, value9 in ipairs(character2:GetDescendants()) do
+      if value9:IsA("BillboardGui") then
+        for _, value10 in ipairs(value9:GetDescendants()) do
+          local textLabel2 = value10:IsA("TextLabel")
+          local textBox = textLabel2 or value10:IsA("TextBox")
+          local v54 = textBox
+
+          if textBox then
+            local text5 = value10.Text
+            local v55 = text5
+
+            if text5 then
+              local text6 = value10.Text
+              local find4 = text6:find("违规")
+              local find5 = find4
+
+              if not find4 then
+                local text7 = value10.Text
+                find5 = text7:find("通缉")
+              end
+
+              v55 = find5
+            end
+
+            v54 = v55
+          end
+
+          if v54 then
+            return true
+          end
+
+          if value10:IsA("ImageLabel") or value10:IsA("ImageButton") then
+            local lower4 = tostring(value10.Image):lower()
+            local angry2 = lower4:find("angry")
+            local v56 = angry2
+
+            if not angry2 then
+              local wanted2 = lower4:find("wanted")
+              local v57 = wanted2
+
+              if not wanted2 then
+                local rage2 = lower4:find("rage")
+                local v58 = rage2
+
+                if not rage2 then
+                  local mark2 = lower4:find("mark")
+                  local violation2 = mark2 or lower4:find("violation")
+
+                  v58 = violation2
+                end
+
+                v57 = v58
+              end
+
+              v56 = v57
+            end
+
+            if v56 then
+              return true
+            end
+          end
+        end
+      end
+    end
+
+    for _, value11 in ipairs({ "Wanted", "IsCriminal", "Status", "Mark", "Tag", "Violation" }) do
+      local getAttribute = instance2:GetAttribute(value11)
+
+      local getAttribute2 = getAttribute
+      getAttribute2 = getAttribute or character2:GetAttribute(value11)
+
+      if getAttribute2 ~= nil
+        and (tostring(getAttribute2):lower():find("true")
+          or tostring(getAttribute2):find("违规")) then
+        return true
+      end
+    end
+
+    return false
+  end
+
+  v23 = { targetSpeed = 16, rng = Random.new() }
+
+  function v23.angleStep(p8, p9, p10)
+    if not v20.antiCheat then
+      return CFrame.lookAt(p8, p9)
+    end
+
+    local unit = (p9 - p8).Unit
+    local unit2 = currentCamera.CFrame.LookVector.Unit
+    local degrees = math.deg(math.acos(math.clamp(unit2:Dot(unit), -1, 1)))
+    local rad = math.rad
+    local v59 = rad(math.min(degrees, p10 or 25))
+    local cframe = CFrame
+    local v60 = cframe.lookAt(p8, p9)
+    local max = math.max
+    local v61 = max(math.rad(degrees), 0.0001)
+    local cframe2 = currentCamera.CFrame
+
+    return cframe2:Lerp(v60, math.clamp(v59 / v61, 0, 1))
+  end
+
+  function v23.updateWalkSpeed(p11)
+    local character3 = localPlayer.Character
+    local humanoid = character3 and character3:FindFirstChildOfClass("Humanoid")
+
+    if not humanoid then
+      return
+    end
+
+    v23.targetSpeed = v20.speed and v20.walkSpeed or 16
+
+    if v20.antiCheat then
+      local v62 = v23.targetSpeed - humanoid.WalkSpeed
+
+      if math.abs(v62) < 0.2 then
+        humanoid.WalkSpeed = v23.targetSpeed
+      else
+        local v63 = 80 * p11
+        local clamped = math.clamp(v62, -v63, v63)
+        local walkSpeed = humanoid.WalkSpeed
+        local rng = v23.rng
+
+        humanoid.WalkSpeed = walkSpeed + clamped + rng:NextNumber(-0.03, 0.03)
+      end
+    else
+      humanoid.WalkSpeed = v23.targetSpeed
+    end
+  end
+
+  task.spawn(function()
+    while true do
+      task.wait(0.5)
+
+      if v20.antiCheat then
+        local character4 = localPlayer.Character
+        local humanoid2 = character4 and character4:FindFirstChildOfClass("Humanoid")
+
+        if humanoid2 then
+          if not v20.fly and humanoid2.PlatformStand then
+            humanoid2.PlatformStand = false
+          end
+
+          if v20.speed and math.abs(humanoid2.WalkSpeed - 16) < 0.5 then
+            humanoid2.WalkSpeed = v20.walkSpeed
+          end
+        end
+      end
+    end
+  end)
+  v24 = {
+    arrest = {},
+    tase = {},
+    cuff = {},
+    pickup = {},
+    shoot = {},
+    hit = {},
+  }
+
+  function f25()
+    v24 = {
+      arrest = {},
+      tase = {},
+      cuff = {},
+      pickup = {},
+      shoot = {},
+      hit = {},
+    }
+
+    for _, value12 in ipairs(replicatedStorage:GetDescendants()) do
+      if value12:IsA("RemoteEvent") or value12:IsA("RemoteFunction") then
+        local lower5 = value12.Name:lower()
+
+        if lower5:find("arrest") or lower5:find("jail") then
+          table.insert(v24.arrest, value12)
+        end
+
+        local tase = lower5:find("tase")
+        local v64 = tase
+
+        if not tase then
+          local shock = lower5:find("shock")
+          local zap = shock or lower5:find("zap") or lower5:find("stun")
+            or lower5:find("electr")
+
+          v64 = zap
+        end
+
+        if v64 then
+          table.insert(v24.tase, value12)
+        end
+
+        local cuff = lower5:find("cuff")
+        local handcuff = cuff or lower5:find("handcuff") or lower5:find("restrain")
+
+        if handcuff then
+          table.insert(v24.cuff, value12)
+        end
+
+        if lower5:find("pick") or lower5:find("grab") or lower5:find("collect")
+          or lower5:find("keycard") then
+          table.insert(v24.pickup, value12)
+        end
+
+        local shoot = lower5:find("shoot")
+        local v65 = shoot
+
+        if not shoot then
+          local fire = lower5:find("fire")
+          local v66 = fire
+
+          if not fire then
+            local bullet = lower5:find("bullet")
+            local weapon = bullet or lower5:find("weapon")
+
+            v66 = weapon
+          end
+
+          v65 = v66
+        end
+
+        if v65 then
+          table.insert(v24.shoot, value12)
+        end
+
+        local hit = lower5:find("hit")
+        local damage = hit or lower5:find("damage") or lower5:find("attack")
+
+        if damage then
+          table.insert(v24.hit, value12)
+        end
+      end
+    end
+  end
+
+  f25()
+
+  local v67 = task
+  local v68 = v67.spawn
+
+  function getChildren(list5)
+    local character5 = localPlayer.Character
+
+    if not character5 then
+      return false
+    end
+
+    local humanoid3 = character5:FindFirstChildOfClass("Humanoid")
+
+    if not humanoid3 then
+      return false
+    end
+
+    for _, value13 in ipairs(character5:GetChildren()) do
+      if value13:IsA("Tool") then
+        local lower6 = value13.Name:lower()
+
+        for _, value14 in ipairs(list5) do
+          if lower6:find(value14) then
+            if humanoid3:FindFirstChild(value13.Name) == nil then
+              pcall(function() humanoid3:EquipTool(value13) end)
+            end
+
+            pcall(function() value13:Activate() end)
+            return true
+          end
+        end
+      end
+    end
+
+    return false
+  end
+
+  v68(function()
+    while true do
+      task.wait(3)
+      f25()
+    end
+  end)
+
+  function notify(p12, content)
+    if not p12 then
+      result:Notify({ Title = "未找到位置", Content = content, Duration = 3 })
+      return
+    end
+
+    local v69 = findFirstChild2()
+
+    if v69 then
+      v69.CFrame = CFrame.new(p12)
+      result:Notify({ Title = "已传送", Content = content, Duration = 2 })
+    end
+  end
+
+  function f17(list6)
+    local v70 = workspace
+    local v71
+
+    for _, value15 in ipairs(v70:GetDescendants()) do
+      local basePart = value15:IsA("BasePart")
+      local spawnLocation = basePart or value15:IsA("SpawnLocation")
+
+      if spawnLocation then
+        local lower7 = value15.Name:lower()
+
+        for _, value16 in ipairs(list6) do
+          if lower7:find(value16) then
+            local raycastParams2 = RaycastParams.new()
+            raycastParams2.FilterType = Enum.RaycastFilterType.Exclude
+            raycastParams2.FilterDescendantsInstances = { localPlayer.Character }
+
+            local v72 = workspace
+            local position = value15.Position
+            local vector3 = Vector3
+            local raycast = v72:Raycast(position, vector3.new(0, 20, 0), raycastParams2)
+            local v73 = workspace
+            local position2 = value15.Position
+            local vector32 = Vector3
+
+            if raycast and v73:Raycast(
+              position2 + vector32.new(0, 20, 0), Vector3.new(0, -40, 0), raycastParams2
+            ) then
+              v71 = value15.Position + Vector3.new(0, 3, 0)
+              break
+            end
+
+            if value15:IsA("SpawnLocation") then
+              v71 = value15.Position + Vector3.new(0, 3, 0)
+              break
+            end
+          end
+        end
+
+        if v71 then
+          break
+        end
+      end
+    end
+
+    if not v71 then
+      for _, value17 in ipairs(workspace:GetDescendants()) do
+        if value17:IsA("BasePart") then
+          local lower8 = value17.Name:lower()
+
+          for _, value18 in ipairs(list6) do
+            if lower8:find(value18) then
+              v71 = value17.Position + Vector3.new(0, 3, 0)
+              break
+            end
+          end
+
+          if v71 then
+            break
+          end
+        end
+      end
+    end
+
+    return v71
+  end
+
+  function f12()
+    local v74 = findFirstChild2()
+
+    if not v74 then
+      return nil
+    end
+
+    local position3 = v74.Position
+
+    for _, value19 in ipairs({
+      Vector3.new(position3.X + 200, position3.Y + 5, position3.Z),
+      Vector3.new(position3.X - 200, position3.Y + 5, position3.Z),
+      Vector3.new(position3.X, position3.Y + 5, position3.Z + 200),
+      Vector3.new(position3.X, position3.Y + 5, position3.Z - 200),
+    }) do
+      local raycastParams3 = RaycastParams.new()
+      raycastParams3.FilterType = Enum.RaycastFilterType.Exclude
+      raycastParams3.FilterDescendantsInstances = { localPlayer.Character }
+
+      local v75 = workspace
+      local vector33 = Vector3
+      local v76 = vector33.new(0, 50, 0)
+      local vector34 = Vector3
+      local raycast2 = v75:Raycast(value19 + v76, vector34.new(0, -100, 0), raycastParams3)
+
+      if raycast2 then
+        return raycast2.Position + Vector3.new(0, 3, 0)
+      end
+    end
+
+    return position3 + Vector3.new(0, 100, 0)
+  end
+
+  function getChildren2()
+    local list7 = {}
+    local character6 = localPlayer.Character
+
+    if character6 then
+      for _, value20 in ipairs(character6:GetChildren()) do
+        if value20:IsA("Tool") then
+          table.insert(list7, "[装备]" .. value20.Name)
+        end
+      end
+    end
+
+    local backpack = localPlayer:FindFirstChildOfClass("Backpack")
+
+    if backpack then
+      for _, value21 in ipairs(backpack:GetChildren()) do
+        if value21:IsA("Tool") then
+          table.insert(list7, "[背包]" .. value21.Name)
+        end
+      end
+    end
+
+    print("tools:", table.concat(list7, ", "))
+  end
+
+  function f18(list8, p13)
+    for _, value22 in ipairs(list8) do
+      pcall(function()
+        if value22:IsA("RemoteFunction") then
+          value22:InvokeServer(p13, 1)
+        else
+          value22:FireServer(p13, 1)
+        end
+      end)
+    end
+  end
+
+  function getPlayers(p14)
+    local v78 = findFirstChild2()
+
+    if not v78 then
+      return {}
+    end
+
+    local list9 = {}
+
+    for _, value23 in ipairs(players:GetPlayers()) do
+      if f10(value23) and value23.Character then
+        local character7 = value23.Character
+        local humanoidRootPart3 = character7:FindFirstChild("HumanoidRootPart")
+        local humanoid4 = value23.Character:FindFirstChildOfClass("Humanoid")
+
+        if humanoidRootPart3 and humanoid4 and humanoid4.Health > 0 then
+          local magnitude = (humanoidRootPart3.Position - v78.Position).Magnitude
+
+          if magnitude <= p14 then
+            table.insert(list9, { player = value23, root = humanoidRootPart3, dist = magnitude })
+          end
+        end
+      end
+    end
+
+    table.sort(list9, function(p15, p16) return p15.dist < p16.dist end)
+    return list9
+  end
+
+  task.spawn(function()
+    while true do
+      task.wait(math.max(v20.fastCycle, 0.01))
+
+      if not (not v20.autoArrest and not v20.autoTase) then
+        local max2 = math.max
+        local arrestDistance = v20.arrestDistance
+        local list10 = getPlayers((max2(arrestDistance, v20.taseDistance)))
+
+        if #list10 ~= 0 then
+          for _, value24 in ipairs(list10) do
+            local player = value24.player
+
+            if v20.autoTase then
+              getChildren({ "taser", "stun", "shock", "electr" })
+              f18(v24.tase, player)
+            end
+
+            if v20.autoArrest then
+              getChildren({ "cuff", "handcuff", "arrest", "restrain" })
+              f18(v24.cuff, player)
+              f18(v24.arrest, player)
+            end
+          end
+        end
+      end
+    end
+  end)
+  local v79 = task
+  local v80 = v79.spawn
+
+  function f13(object7)
+    if object7:IsA("Tool") then
+      return true
+    end
+
+    if object7:IsA("Model") then
+      if object7:FindFirstChildWhichIsA("Tool", true) then
+        return true
+      end
+
+      local lower9 = object7.Name:lower()
+      local keycard = lower9:find("keycard")
+      local v82 = keycard
+
+      if not keycard then
+        local item = lower9:find("item")
+        local v83 = item
+
+        if not item then
+          local pickup = lower9:find("pickup")
+          local v84 = pickup
+
+          if not pickup then
+            local drop = lower9:find("drop")
+            local v85 = drop
+
+            if not drop then
+              local weapon2 = lower9:find("weapon")
+              local v86 = weapon2
+
+              if not weapon2 then
+                local gun = lower9:find("gun")
+                local v87 = gun
+
+                if not gun then
+                  local cash = lower9:find("cash")
+                  local money = cash or lower9:find("money")
+
+                  v87 = money
+                end
+
+                v86 = v87
+              end
+
+              v85 = v86
+            end
+
+            v84 = v85
+          end
+
+          v83 = v84
+        end
+
+        v82 = v83
+      end
+
+      if v82 then
+        return true
+      end
+    end
+
+    return false
+  end
+
+  v80(function()
+    while true do
+      task.wait(0.15)
+
+      if not refs.enabled then
+        refs.state = "idle"
+        refs.countdown = 0
+      else
+        local v88 = findFirstChild2()
+
+        if v88 then
+          if refs.state == "countdown" then
+            refs.countdown = refs.countdown - 0.15
+
+            if refs.countdown <= 0 then
+              refs.state = "idle"
+              refs.currentTarget = nil
+            end
+          elseif refs.state == "idle" then
+            local v89 = getPlayers(200)
+            local player2 = v89[1] and v89[1].player
+
+            if player2 and player2.Character then
+              local character8 = player2.Character
+              local humanoidRootPart4 = character8:FindFirstChild("HumanoidRootPart")
+
+              if humanoidRootPart4 then
+                v88.CFrame = CFrame.new(humanoidRootPart4.Position + Vector3.new(2, 2, 0))
+                getChildren({ "taser", "stun", "shock", "electr" })
+                f18(v24.tase, player2)
+                getChildren({ "cuff", "handcuff", "arrest", "restrain" })
+
+                f18(v24.cuff, player2)
+                f18(v24.arrest, player2)
+
+                refs.currentTarget = player2
+                refs.state = "countdown"
+                refs.countdown = refs.cooldown
+              end
+            end
+          end
+        end
+      end
+    end
+  end)
+
+  function f14()
+    if pickupCircle then
+      pcall(function() pickupCircle:Destroy() end)
+      pickupCircle = nil
+    end
+  end
+
+  function f15(object8)
+    local backpack2 = localPlayer:FindFirstChildOfClass("Backpack")
+
+    if not backpack2 then
+      return false
+    end
+
+    local findFirstChildWhichIsA
+
+    if object8:IsA("Tool") then
+      if pcall(function() object8.Parent = backpack2 end) then
+        return true
+      end
+    else
+      if object8:IsA("Model") then
+        findFirstChildWhichIsA = object8:FindFirstChildWhichIsA("Tool", true)
+
+        if findFirstChildWhichIsA
+          and pcall(function() findFirstChildWhichIsA.Parent = backpack2 end) then
+          return true
+        elseif pcall(function() object8.Parent = backpack2 end) then
+          return true
+        end
+      end
+    end
+
+    for _, value25 in ipairs(v24.pickup) do
+      pcall(function()
+        if value25:IsA("RemoteFunction") then
+          value25:InvokeServer(object8)
+        else
+          value25:FireServer(object8)
+        end
+      end)
+    end
+
+    return false
+  end
+
+  function findFirstChild3()
+    if pickupCircle and pickupCircle.Parent then
+      return pickupCircle
+    end
+
+    local character9 = localPlayer.Character
+    local humanoidRootPart5 = character9 and character9:FindFirstChild("HumanoidRootPart")
+
+    if not humanoidRootPart5 then
+      return nil
+    end
+
+    local pickupCircle2 = Instance.new("Part")
+    pickupCircle2.Name = "PickupCircle"
+    pickupCircle2.Shape = Enum.PartType.Cylinder
+    pickupCircle2.Anchored = true
+    pickupCircle2.CanCollide = false
+    pickupCircle2.Material = Enum.Material.Neon
+    pickupCircle2.Color = v21.circleColor
+    pickupCircle2.Transparency = 0.5
+    pickupCircle2.Size = Vector3.new(0.2, v21.radius * 2, v21.radius * 2)
+    pickupCircle2.CFrame = humanoidRootPart5.CFrame * CFrame.new(0, -2.5, 0)
+      * CFrame.Angles(0, 0, math.rad(90))
+    pickupCircle2.Parent = workspace
+
+    pickupCircle = pickupCircle2
+    return pickupCircle2
+  end
+
+  pickupCircle = nil
+  task.spawn(function()
+    while true do
+      task.wait(v21.interval)
+
+      if not v21.enabled then
+        f14()
+      else
+        local character10 = localPlayer.Character
+        local humanoidRootPart6 = character10 and character10:FindFirstChild("HumanoidRootPart")
+        local humanoidRootPart7 = humanoidRootPart6
+
+        if not humanoidRootPart7 then
+          f14()
+        else
+          local v91 = findFirstChild3()
+
+          if v91 then
+            v91.Size = Vector3.new(0.2, v21.radius * 2, v21.radius * 2)
+            v91.CFrame = humanoidRootPart7.CFrame * CFrame.new(0, -2.5, 0)
+              * CFrame.Angles(0, 0, math.rad(90))
+            v91.Transparency = v21.showCircle and 0.5 or 1
+            v91.Color = v21.circleColor
+          end
+
+          local position4 = humanoidRootPart7.Position
+
+          for _, value26 in ipairs(workspace:GetChildren()) do
+            if value26 ~= character10 and value26 ~= v91 and f13(value26) then
+              local basePart2 = value26:IsA("BasePart") and value26
+              local findFirstChildWhichIsA2 = basePart2
+                or value26:FindFirstChildWhichIsA("BasePart", true)
+              local findFirstChildWhichIsA3 = findFirstChildWhichIsA2
+
+              if findFirstChildWhichIsA3
+                and (findFirstChildWhichIsA3.Position - position4).Magnitude <= v21.radius then
+                f15(value26)
+              end
+            end
+          end
+        end
+      end
+    end
+  end)
+
+  esp = Instance.new("Folder")
+  esp.Name = "ESP"
+  esp.Parent = workspace
+
+  function f26(adornee, p17, text8)
+    local boxHandleAdornment = Instance.new("BoxHandleAdornment")
+    boxHandleAdornment.Adornee = adornee
+    boxHandleAdornment.Size = adornee.Size
+    boxHandleAdornment.AlwaysOnTop = true
+    boxHandleAdornment.ZIndex = 5
+    boxHandleAdornment.Color3 = p17
+    boxHandleAdornment.Transparency = 0.5
+    boxHandleAdornment.Parent = esp
+
+    local billboardGui = Instance.new("BillboardGui")
+    billboardGui.Adornee = adornee
+    billboardGui.AlwaysOnTop = true
+    billboardGui.Size = UDim2.new(0, 100, 0, 24)
+    billboardGui.StudsOffset = Vector3.new(0, 2.5, 0)
+    billboardGui.Parent = esp
+
+    local textLabel3 = Instance.new("TextLabel")
+    textLabel3.Size = UDim2.new(1, 0, 1, 0)
+    textLabel3.BackgroundTransparency = 1
+    textLabel3.Text = text8 or ""
+    textLabel3.TextColor3 = p17
+    textLabel3.TextStrokeTransparency = 0
+    textLabel3.TextScaled = true
+    textLabel3.Font = Enum.Font.SourceSansBold
+    textLabel3.Parent = billboardGui
+  end
+
+
+  task.spawn(function()
+    while true do
+      task.wait(0.15)
+      esp:ClearAllChildren()
+
+      if v20.esp then
+        for _, value27 in ipairs(players:GetPlayers()) do
+          if value27 ~= localPlayer and value27.Character then
+            local character11 = value27.Character
+            local humanoidRootPart8 = character11:FindFirstChild("HumanoidRootPart")
+
+            if humanoidRootPart8 then
+              f26(
+                humanoidRootPart8, f11(value27),
+                f24(value27) and value27.Name .. " 违规" or value27.Name
+              )
+            end
+          end
+        end
+      end
+
+      if v20.npcEsp then
+        for _, value28 in ipairs(workspace:GetChildren()) do
+          if f23(value28) then
+            local humanoidRootPart9 = value28:FindFirstChild("HumanoidRootPart")
+
+            if humanoidRootPart9 then
+              f26(humanoidRootPart9, Color3.fromRGB(255, 220, 60), value28.Name)
+            end
+          end
+        end
+      end
+    end
+  end)
+  bodyVelocity = nil
+  bodyGyro = nil
+  result2 = nil
+
+  function f19()
+    if result2 then
+      return result2
+    end
+
+    local ok3, result4 = pcall(function()
+      local playerScripts = localPlayer:WaitForChild("PlayerScripts")
+      return require(playerScripts:WaitForChild("PlayerModule"))
+    end)
+
+    if ok3 and result4 then
+      local ok4, result5 = pcall(function() return result4:GetControls() end)
+
+      if ok4 and result5 then
+        result2 = result5
+        return result2
+      end
+    end
+
+    return nil
+  end
+
+  function destroy()
+    if bodyVelocity then
+      bodyVelocity:Destroy()
+      bodyVelocity = nil
+    end
+
+    if bodyGyro then
+      bodyGyro:Destroy()
+      bodyGyro = nil
+    end
+
+    local character12 = localPlayer.Character
+    local humanoid5 = character12 and character12:FindFirstChildOfClass("Humanoid")
+
+    if humanoid5 then
+      humanoid5.PlatformStand = false
+    end
+  end
+
+  runService.RenderStepped:Connect(function(delta)
+    local character13 = localPlayer.Character
+    local humanoid6 = character13 and character13:FindFirstChildOfClass("Humanoid")
+    local humanoid7 = humanoid6
+    local humanoidRootPart10 = character13 and character13:FindFirstChild("HumanoidRootPart")
+    local v94 = not humanoid7
+    local humanoidRootPart11 = humanoidRootPart10
+
+    if v94 or not humanoidRootPart11 then
+      return
+    end
+
+    if v20.speed then
+      v23.updateWalkSpeed(delta)
+    end
+
+    local v95
+
+    if v20.fly then
+      humanoid7.PlatformStand = true
+
+      if not bodyVelocity or bodyVelocity.Parent ~= humanoidRootPart11 then
+        if bodyVelocity then
+          bodyVelocity:Destroy()
+        end
+
+        if bodyGyro then
+          bodyGyro:Destroy()
+        end
+
+        bodyVelocity = Instance.new("BodyVelocity")
+        bodyVelocity.MaxForce = Vector3.new(100000, 100000, 100000)
+        bodyVelocity.Velocity = Vector3.zero
+        bodyVelocity.Parent = humanoidRootPart11
+
+        bodyGyro = Instance.new("BodyGyro")
+        bodyGyro.MaxTorque = Vector3.new(40000, 40000, 40000)
+        bodyGyro.P = 10000
+        bodyGyro.CFrame = currentCamera.CFrame
+        bodyGyro.Parent = humanoidRootPart11
+      end
+
+      local zero = Vector3.zero
+      v95 = f19()
+
+      if v95 then
+        local ok5, result6 = pcall(function() return v95:GetMoveVector() end)
+
+        if ok5 and result6 then
+          zero = result6
+        end
+      end
+
+      if zero.Magnitude < 0.01 then
+        local moveDirection = humanoid7.MoveDirection
+
+        if moveDirection.Magnitude > 0.01 then
+          local cframe3 = currentCamera.CFrame
+          local vector = Vector3.new(cframe3.LookVector.X, 0, cframe3.LookVector.Z)
+
+          if vector.Magnitude < 0.01 then
+            vector = Vector3.new(0, 0, -1)
+          end
+
+          local vector35 = Vector3
+          local unit3 = vector.Unit
+          local new = vector35.new
+          local z = unit3.Z
+          local v96 = new(z, 0, -unit3.X)
+          local vector36 = Vector3
+          local dot = moveDirection.Dot
+
+          zero = vector36.new(moveDirection:Dot(v96), 0, dot(moveDirection, unit3))
+        end
+      end
+
+      if zero.Magnitude > 0.01 then
+        local cframe4 = currentCamera.CFrame
+        local vector2 = Vector3.new(cframe4.LookVector.X, 0, cframe4.LookVector.Z)
+
+        if vector2.Magnitude < 0.01 then
+          vector2 = Vector3.new(0, 0, -1)
+        end
+
+        local vector37 = Vector3
+        local unit4 = vector2.Unit
+        local new2 = vector37.new
+        local z2 = unit4.Z
+        local v97 = new2(z2, 0, -unit4.X)
+        local total = unit4 * -zero.Z + v97 * -zero.X
+
+        if cframe4.LookVector.Y > 0.25 then
+          total = total + Vector3.new(0, cframe4.LookVector.Y, 0)
+        elseif cframe4.LookVector.Y < -0.25 then
+          total = total + Vector3.new(0, cframe4.LookVector.Y, 0)
+        end
+
+        if total.Magnitude > 0.01 then
+          bodyVelocity.Velocity = total.Unit * v20.flySpeed * math.min(zero.Magnitude, 1)
+        else
+          bodyVelocity.Velocity = Vector3.zero
+        end
+      else
+        bodyVelocity.Velocity = Vector3.zero
+      end
+
+      bodyGyro.CFrame = CFrame.new(
+        humanoidRootPart11.Position,
+        humanoidRootPart11.Position + currentCamera.CFrame.LookVector
+      )
+    elseif bodyVelocity then
+      destroy()
+    end
+
+    if v20.noclip then
+      for _, value29 in ipairs(character13:GetDescendants()) do
+        if value29:IsA("BasePart") then
+          value29.CanCollide = false
+        end
+      end
+    end
+
+    if v20.spin then
+      humanoidRootPart11.CFrame = humanoidRootPart11.CFrame
+        * CFrame.Angles(0, math.rad(v20.spinSpeed), 0)
+    end
+  end)
+  userInputService.JumpRequest:Connect(function()
+    if v20.infJump then
+      local character14 = localPlayer.Character
+      local humanoid8 = character14 and character14:FindFirstChildOfClass("Humanoid")
+
+      if humanoid8 then
+        local enum = Enum
+        humanoid8:ChangeState(enum.HumanoidStateType.Jumping)
+      end
+    end
+  end)
+
+  function getPlayers2()
+    local position5 = currentCamera.CFrame.Position
+    local radians = math.rad(v20.fov / 2)
+    local value30
+
+    for _, value31 in ipairs(players:GetPlayers()) do
+      if value31 ~= localPlayer and value31.Character then
+        if f24(value31) or not f4(value31) and not f6(value31) then
+          local v98 = findFirstChild(value31.Character, v20.aimHead)
+
+          if v98 then
+            local position6 = v98.Position
+            local acos = math.acos
+            local clamp = math.clamp
+            local lookVector = currentCamera.CFrame.LookVector
+            local v99 = acos(clamp(lookVector:Dot((position6 - position5).Unit), -1, 1))
+
+            if v99 < radians and f3(position5, v98, { localPlayer.Character }) then
+              value30 = value31
+              radians = v99
+            end
+          end
+        end
+      end
+    end
+
+    return value30
+  end
+
+  runService.RenderStepped:Connect(function()
+    if v20.aimbot then
+      local v100 = getPlayers2()
+
+      if v100 and v100.Character then
+        local v101 = findFirstChild(v100.Character, v20.aimHead)
+
+        if v101 then
+          local angleStep = v23.angleStep
+          local cframe5 = currentCamera.CFrame
+          local position7 = cframe5.Position
+          local v102 = angleStep(position7, v101.Position, 25)
+          local cframe6 = currentCamera.CFrame
+
+          currentCamera.CFrame = cframe6:Lerp(v102, v20.aimSmooth)
+        end
+      end
+    end
+  end)
+  task.spawn(function()
+    while true do
+      task.wait(0.1)
+
+      if not (not v20.noRecoil and not v20.noSpread) then
+        local character15 = localPlayer.Character
+
+        if character15 then
+          local tool = character15:FindFirstChildWhichIsA("Tool")
+
+          if tool then
+            for _, value32 in ipairs({
+              "Recoil", "Spread", "Kick", "CameraRecoil", "RecoilAmount", "SpreadAmount",
+            }) do
+              pcall(function()
+                if tool:FindFirstChild(value32) then
+                  tool[value32].Value = 0
+                end
+              end)
+              pcall(function()
+                if tool:GetAttribute(value32) ~= nil then
+                  tool:SetAttribute(value32, 0)
+                end
+              end)
+            end
+          end
+        end
+      end
+    end
+  end)
+  v25 = nil
+  name = nil
+
+  silentFOV = Instance.new("ScreenGui")
+  silentFOV.Name = "SilentFOV"
+  silentFOV.ResetOnSpawn = false
+  silentFOV.IgnoreGuiInset = true
+  silentFOV.DisplayOrder = 999
+
+  if not pcall(function()
+    local v104 = game
+    silentFOV.Parent = v104:GetService("CoreGui")
+  end) then
+    silentFOV.Parent = localPlayer:WaitForChild("PlayerGui")
+  end
+
+  frame = Instance.new("Frame")
+  frame.BackgroundTransparency = 1
+  frame.BorderSizePixel = 0
+  frame.Visible = false
+  frame.Parent = silentFOV
+
+  uiStroke = Instance.new("UIStroke")
+  uiStroke.Color = v22.circleColor
+  uiStroke.Thickness = 2
+  uiStroke.Parent = frame
+
+  local uiCorner = Instance.new("UICorner")
+  uiCorner.CornerRadius = UDim.new(1, 0)
+  uiCorner.Parent = frame
+
+  frame2 = Instance.new("Frame")
+  frame2.BackgroundColor3 = v22.indicatorColor
+  frame2.BorderSizePixel = 0
+  frame2.Visible = false
+  frame2.Parent = silentFOV
+
+  textLabel = Instance.new("TextLabel")
+  textLabel.BackgroundTransparency = 1
+  textLabel.TextColor3 = v22.indicatorColor
+  textLabel.TextStrokeTransparency = 0
+  textLabel.TextScaled = true
+  textLabel.Font = Enum.Font.SourceSansBold
+  textLabel.Size = UDim2.new(0, 120, 0, 20)
+  textLabel.Visible = false
+  textLabel.Parent = silentFOV
+
+  function getPlayers3()
+    if not v22.enabled then
+      v25 = nil
+      name = nil
+      return
+    end
+
+    local v106 = f7()
+    local fovRadius = v22.fovRadius
+    local value33
+    local v107
+
+    for _, value34 in ipairs(players:GetPlayers()) do
+      if value34 ~= localPlayer and value34.Character then
+        if not (v22.teamCheck and f4(value34)) then
+          local character16 = value34.Character
+          local humanoid9 = character16:FindFirstChildOfClass("Humanoid")
+
+          if humanoid9 and humanoid9.Health > 0 then
+            local v108 = findFirstChild(value34.Character, v22.aimPart == "Head")
+
+            if v108 then
+              local screenPoint, onScreen = currentCamera:WorldToViewportPoint(v108.Position)
+
+              if onScreen then
+                local magnitude2 = (Vector2.new(screenPoint.X, screenPoint.Y) - v106).Magnitude
+
+                if magnitude2 < fovRadius then
+                  if not (v22.wallCheck
+                    and not f3(currentCamera.CFrame.Position, v108, { localPlayer.Character })) then
+                    fovRadius = magnitude2
+                    v107 = v108
+                    value33 = value34
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+
+    v25 = v107
+    name = value33 and value33.Name or nil
+  end
+
+  runService.RenderStepped:Connect(function()
+    getPlayers3()
+    local v109 = f7()
+    local viewportSize = currentCamera.ViewportSize
+
+    frame.Visible = v22.showCircle
+    frame.Size = UDim2.fromOffset(v22.fovRadius * 2, v22.fovRadius * 2)
+    frame.Position = UDim2.fromOffset(v109.X - v22.fovRadius, v109.Y - v22.fovRadius)
+
+    uiStroke.Color = v22.circleColor
+
+    if v22.enabled and v22.showIndicator and v25 then
+      local v110 = v25
+      local screenPoint2, onScreen2 = currentCamera:WorldToViewportPoint(v110.Position)
+
+      if onScreen2 then
+        local vector4 = Vector2.new(viewportSize.X / 2, 0)
+        local vector5 = Vector2.new(screenPoint2.X, screenPoint2.Y)
+        local v111 = vector5 - vector4
+        local magnitude3 = v111.Magnitude
+        local v112 = math
+        local deg = v112.deg
+        local v113 = math
+        local atan2 = v113.atan2
+        local y = v111.Y
+        local rotation = deg(atan2(y, v111.X))
+        local v114 = (vector4 + vector5) / 2
+
+        frame2.Visible = true
+        frame2.Size = UDim2.fromOffset(magnitude3, 2)
+        frame2.Position = UDim2.fromOffset(v114.X - magnitude3 / 2, v114.Y - 1)
+        frame2.Rotation = rotation
+        frame2.BackgroundColor3 = v22.indicatorColor
+
+        textLabel.Visible = true
+        textLabel.Text = name or ""
+        textLabel.TextColor3 = v22.indicatorColor
+        textLabel.Position = UDim2.fromOffset(vector5.X - 60, vector5.Y - 26)
+      else
+        frame2.Visible = false
+        textLabel.Visible = false
+      end
+    else
+      frame2.Visible = false
+      textLabel.Visible = false
+    end
+  end)
+  local rawmetatable = getrawmetatable(game)
+  namecall = rawmetatable.__namecall
+  setreadonly(rawmetatable, false)
+  rawmetatable.__namecall = newcclosure(function(p18, ...)
+    local namecallmethod = getnamecallmethod()
+    local v115 = { ... }
+
+    if v22.enabled and checkcaller() == false and v25 then
+      if namecallmethod == "Raycast" and p18 == workspace then
+        local v116 = v115[1]
+        local v117 = v115[2]
+
+        if typeof(v116) == "Vector3" and typeof(v117) == "Vector3" then
+          local v118 = v25.Position - v116
+
+          if v118.Magnitude > 0.1 then
+            v115[2] = v118.Unit * v117.Magnitude
+            return namecall(p18, unpack(v115))
+          end
+        end
+      end
+
+      if namecallmethod == "FindPartOnRay" or namecallmethod == "FindPartOnRayWithIgnoreList"
+        or namecallmethod == "FindPartOnRayWithWhitelist" then
+        local v119 = v115[1]
+
+        if typeof(v119) == "Ray" then
+          local v120 = v25.Position - v119.Origin
+
+          if v120.Magnitude > 0.1 then
+            v115[1] = Ray.new(v119.Origin, v120.Unit * v119.Direction.Magnitude)
+            return namecall(p18, unpack(v115))
+          end
+        end
+      end
+    end
+
+    return namecall(p18, ...)
+  end)
+  setreadonly(rawmetatable, true)
+
+  task.spawn(function()
+    while true do
+      task.wait(0.3)
+
+      if v20.hitbox then
+        for _, value35 in ipairs(players:GetPlayers()) do
+          if value35 ~= localPlayer and value35.Character then
+            local character17 = value35.Character
+            local humanoidRootPart12 = character17:FindFirstChild("HumanoidRootPart")
+
+            if humanoidRootPart12 then
+              humanoidRootPart12.Size = Vector3.new(
+                4 * v20.hitboxScale, 5 * v20.hitboxScale, 4 * v20.hitboxScale
+              )
+            end
+          end
+        end
+      end
+    end
+  end)
+  task.spawn(function()
+    while true do
+      task.wait(0.2)
+      local character18 = localPlayer.Character
+      local humanoid10 = character18 and character18:FindFirstChildOfClass("Humanoid")
+      local humanoid11 = humanoid10
+      local humanoidRootPart13 = character18 and character18:FindFirstChild("HumanoidRootPart")
+
+      if not (not character18 or not humanoid11 or not humanoidRootPart13) then
+        if v20.antiRagdoll then
+          if humanoid11.PlatformStand then
+            humanoid11.PlatformStand = false
+          end
+        end
+
+        if v20.antiFling then
+          if humanoidRootPart13.AssemblyLinearVelocity.Magnitude > 500 then
+            humanoidRootPart13.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+          end
+        end
+
+        if v20.antiTase then
+          local tased = humanoid11:GetAttribute("Tased")
+          local stunned = tased or humanoid11:GetAttribute("Stunned")
+          local stunned2 = stunned
+
+          if stunned2 or character18:FindFirstChild("TaserEffect")
+            or character18:FindFirstChild("Stun") then
+            humanoid11.PlatformStand = false
+            humanoidRootPart13.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+            humanoid11.WalkSpeed = v20.speed and v20.walkSpeed or 16
+          end
+        end
+
+        if v20.bypassVoid then
+          if humanoidRootPart13.Position.Y < -20 then
+            local vector6 = f17({ "spawn", "lobby", "base", "prison", "jail" })
+              or Vector3.new(0, 20, 0)
+            humanoidRootPart13.CFrame = CFrame.new(vector6 + Vector3.new(0, 5, 0))
+            humanoidRootPart13.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+          end
+        end
+
+        if v20.fullbright then
+          local v121 = game
+
+          local lighting = v121:GetService("Lighting")
+          lighting.Brightness = 2
+          lighting.ClockTime = 12
+          lighting.Ambient = Color3.fromRGB(255, 255, 255)
+        end
+
+        if v20.noFog then
+          local v122 = game
+          v122:GetService("Lighting").FogEnd = 100000
+        end
+      end
+    end
+  end)
+
+  local environment2 = _G
+
+  function f20()
+    local character19 = localPlayer.Character
+
+    if not character19 then
+      return nil
+    end
+
+    return character19:FindFirstChildOfClass("Tool")
+  end
+
+  function findFirstChild4(instance3)
+    if not instance3 then
+      return true
+    end
+
+    local currentAmmo = instance3:FindFirstChild("CurrentAmmo")
+
+    if currentAmmo and currentAmmo:IsA("ValueBase") then
+      if currentAmmo.Value <= 0 then
+        if environment.AutoReloadActive and not v27 then
+          v27 = true
+          task.spawn(function()
+            pcall(function()
+              local gunRemotes = replicatedStorage:FindFirstChild("GunRemotes")
+              local funcReload = gunRemotes
+
+              if gunRemotes then
+                local gunRemotes2 = replicatedStorage.GunRemotes
+                funcReload = gunRemotes2:FindFirstChild("FuncReload")
+              end
+
+              local funcReload2 = funcReload
+
+              if funcReload2 and funcReload2:IsA("RemoteFunction") then
+                funcReload2:InvokeServer()
+                task.wait(0.3)
+              end
+            end)
+            v27 = false
+          end)
+        end
+
+        return false
+      end
+    end
+
+    return true
+  end
+
+  function f21(p19, p20, p21)
+    local raycastParams4 = RaycastParams.new()
+    raycastParams4.FilterType = Enum.RaycastFilterType.Exclude
+    raycastParams4.FilterDescendantsInstances = { localPlayer.Character, p21 }
+    raycastParams4.IgnoreWater = true
+
+    return v17:Raycast(p19, p20 - p19, raycastParams4) == nil
+  end
+
+  environment = environment2
+  v26 = nil
+  v27 = false
+
+  function f22(position8, position9)
+    local shootLightningEffectFinal = Instance.new("Folder")
+    shootLightningEffectFinal.Name = "ShootLightningEffect_Final"
+    shootLightningEffectFinal.Parent = v17
+
+    local part = Instance.new("Part")
+    part.Anchored = true
+    part.Transparency = 1
+    part.CanCollide = false
+    part.Size = Vector3.new(0.01, 0.01, 0.01)
+    part.Position = position8
+    part.Parent = shootLightningEffectFinal
+
+    local part2 = Instance.new("Part")
+    part2.Anchored = true
+    part2.Transparency = 1
+    part2.CanCollide = false
+    part2.Size = Vector3.new(0.01, 0.01, 0.01)
+    part2.Position = position9
+    part2.Parent = shootLightningEffectFinal
+
+    local instance4 = Instance.new("Attachment", part)
+    local instance5 = Instance.new("Attachment", part2)
+
+    for k = 1, 2 do
+      local beam = Instance.new("Beam")
+      beam.Attachment0 = instance4
+      beam.Attachment1 = instance5
+      beam.Width0 = 0.02
+      beam.Width1 = 0.02
+      beam.Color = ColorSequence.new(Color3.fromRGB(0, 180, 255), Color3.fromRGB(180, 240, 255))
+      beam.Texture = "rbxassetid://241509122"
+      beam.TextureSpeed = 20
+      beam.LightEmission = 1
+      beam.Transparency = NumberSequence.new(0.2, 0.4)
+      beam.Parent = shootLightningEffectFinal
+    end
+
+    for m = 1, math.random(2, 4) do
+      task.spawn(function()
+        task.wait(math.random() * 0.01)
+
+        if not shootLightningEffectFinal or not shootLightningEffectFinal.Parent then
+          return
+        end
+
+        local part3 = Instance.new("Part")
+        part3.Anchored = true
+        part3.Transparency = 1
+        part3.CanCollide = false
+        part3.Position = position8:Lerp(position9, math.random(25, 75) / 100) + Vector3.new(
+          math.random(-1, 1), math.random(-0.2, 1.2), math.random(-1, 1)
+        )
+        part3.Parent = shootLightningEffectFinal
+
+        local instance6 = Instance
+        local new3 = instance6.new
+        local attachment1 = new3("Attachment", part3)
+
+        local beam2 = Instance.new("Beam")
+        beam2.Attachment0 = instance4
+        beam2.Attachment1 = attachment1
+        beam2.Width0 = 0.015
+        beam2.Width1 = 0.002
+        beam2.Color = ColorSequence.new(Color3.fromRGB(0, 140, 255))
+        beam2.Texture = "rbxassetid://241509122"
+        beam2.LightEmission = 1
+        beam2.Parent = shootLightningEffectFinal
+
+        debris:AddItem(part3, 0.05)
+      end)
+    end
+
+    task.spawn(function()
+      local sound = Instance.new("Sound")
+      sound.SoundId = "rbxassetid://4817809188"
+      sound.Volume = 0.75
+      sound.Pitch = 1 + math.random() * 0.2
+      sound.Parent = soundService
+      sound:Play()
+      sound.Ended:Connect(function() sound:Destroy() end)
+    end)
+    debris:AddItem(shootLightningEffectFinal, 0.08)
+  end
+
+  function findFirstChild5()
+    local character20 = localPlayer.Character
+
+    if not character20 or not character20:FindFirstChild("HumanoidRootPart") then
+      return nil
+    end
+
+    local v123 = character20.HumanoidRootPart.Position + Vector3.new(0, 1.5, 0)
+    local v124 = 2000
+    local v125
+
+    for _, value36 in ipairs(players:GetPlayers()) do
+      if value36.Character then
+        if f27(value36) then
+          local character21 = value36.Character
+          local humanoid12 = character21:FindFirstChild("Humanoid")
+          local head2 = character21:FindFirstChild("Head")
+
+          if humanoid12 and humanoid12.Health > 0 and head2 then
+            local magnitude4 = (v123 - head2.Position).Magnitude
+
+            if magnitude4 < v124 then
+              if f21(v123, head2.Position, character21) then
+                v124 = magnitude4
+                v125 = { HeadInstance = head2, Position = head2.Position }
+              end
+            end
+          end
+        end
+      end
+    end
+
+    return v125
+  end
+
+  function f27(p22)
+    if p22 == localPlayer then
+      return false
+    end
+
+    local name3 = localPlayer.Team and localPlayer.Team.Name or "Neutral"
+    local name4 = p22.Team and p22.Team.Name or "Neutral"
+
+    if name3 == name4 then
+      return false
+    end
+
+    if name3 == "Guards" then
+      if name4 == "Inmates" or name4 == "Neutral" then
+        return false
+      end
+    end
+
+    if name3 == "Inmates" and name4 == "Neutral" or name3 == "Neutral" and name4 == "Inmates" then
+      return false
+    end
+
+    return true
+  end
+
+  local function findFirstChild6()
+    local v126 = f20()
+
+    if not v126 then
+      return
+    elseif not findFirstChild4(v126) then
+      return
+    end
+
+    if v27 then
+      return
+    end
+
+    local gunRemotes3 = replicatedStorage:FindFirstChild("GunRemotes")
+    local shootEvent = gunRemotes3
+
+    if gunRemotes3 then
+      local gunRemotes4 = replicatedStorage.GunRemotes
+      shootEvent = gunRemotes4:FindFirstChild("ShootEvent")
+    end
+
+    local shootEvent2 = shootEvent
+
+    if not shootEvent2 then
+      return
+    end
+
+    local character22 = localPlayer.Character
+    local v127 = not character22
+    local v128 = v127 or not character22:FindFirstChild("HumanoidRootPart")
+
+    if v128 then
+      return
+    end
+
+    local v129 = findFirstChild5()
+
+    if not v129 then
+      return
+    end
+
+    local v130 = character22.HumanoidRootPart.Position + Vector3.new(0, 1.5, 0)
+    local cframe7 = CFrame
+    local new4 = cframe7.new
+    local v131 = new4(v130, v129.Position)
+    local position10 = v129.Position
+
+    shootEvent2:FireServer({ { v130, position10, v129.HeadInstance, v131 } })
+    task.spawn(function() f22(v130, v129.Position) end)
+  end
+
+  function waitForChild()
+    if xiongMiaoRagebotFinalEdition then
+      xiongMiaoRagebotFinalEdition.Enabled = true
+      return
+    end
+
+    local xiongMiaoRagebotFinalEdition2 = Instance.new("ScreenGui")
+    xiongMiaoRagebotFinalEdition2.Name = "XiongMiaoRagebot_FinalEdition"
+    xiongMiaoRagebotFinalEdition2.ResetOnSpawn = false
+
+    if not pcall(function() xiongMiaoRagebotFinalEdition2.Parent = coreGui end) then
+      xiongMiaoRagebotFinalEdition2.Parent = localPlayer:WaitForChild("PlayerGui")
+    end
+
+    local mainFrame = Instance.new("Frame")
+    mainFrame.Name = "MainFrame"
+    mainFrame.Size = UDim2.new(0, 180, 0, 110)
+    mainFrame.Position = UDim2.new(0.1, 0, 0.2, 0)
+    mainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    mainFrame.BackgroundTransparency = 0.15
+    mainFrame.BorderSizePixel = 0
+    mainFrame.ClipsDescendants = true
+    mainFrame.Parent = xiongMiaoRagebotFinalEdition2
+
+    local uiCorner2 = Instance.new("UICorner")
+    uiCorner2.CornerRadius = UDim.new(0, 10)
+    uiCorner2.Parent = mainFrame
+
+    local uiStroke2 = Instance.new("UIStroke")
+    uiStroke2.Thickness = 1.5
+    uiStroke2.Color = Color3.fromRGB(130, 130, 130)
+    uiStroke2.Transparency = 0.3
+    uiStroke2.Parent = mainFrame
+
+    local textLabel4 = Instance.new("TextLabel")
+    textLabel4.Size = UDim2.new(1, 0, 0, 25)
+    textLabel4.BackgroundTransparency = 1
+    textLabel4.Text = "  熊喵喵 Ragebot"
+    textLabel4.TextColor3 = Color3.fromRGB(230, 230, 230)
+    textLabel4.TextSize = 11
+    textLabel4.Font = Enum.Font.GothamBold
+    textLabel4.TextXAlignment = Enum.TextXAlignment.Left
+    textLabel4.Parent = mainFrame
+
+    local frame3 = Instance.new("Frame")
+    frame3.Size = UDim2.new(0, 6, 0, 6)
+    frame3.Position = UDim2.new(1, -20, 0, 10)
+    frame3.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+    frame3.BorderSizePixel = 0
+    frame3.Parent = mainFrame
+
+    local uiCorner3 = Instance.new("UICorner")
+    uiCorner3.CornerRadius = UDim.new(1, 0)
+    uiCorner3.Parent = frame3
+
+    local textButton = Instance.new("TextButton")
+    textButton.Size = UDim2.new(1, -20, 0, 32)
+    textButton.Position = UDim2.new(0, 10, 0, 28)
+    textButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    textButton.BackgroundTransparency = 0.2
+    textButton.Text = "RAGEBOT: OFF"
+    textButton.TextColor3 = Color3.fromRGB(200, 200, 200)
+    textButton.TextSize = 12
+    textButton.Font = Enum.Font.GothamBold
+    textButton.Parent = mainFrame
+
+    local uiCorner4 = Instance.new("UICorner")
+    uiCorner4.CornerRadius = UDim.new(0, 6)
+    uiCorner4.Parent = textButton
+
+    local uiStroke3 = Instance.new("UIStroke")
+    uiStroke3.Thickness = 1
+    uiStroke3.Color = Color3.fromRGB(110, 110, 110)
+    uiStroke3.Parent = textButton
+
+    local textButton2 = Instance.new("TextButton")
+    textButton2.Size = UDim2.new(1, -20, 0, 32)
+    textButton2.Position = UDim2.new(0, 10, 0, 66)
+    textButton2.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    textButton2.BackgroundTransparency = 0.2
+    textButton2.Text = "AUTO RELOAD: OFF"
+    textButton2.TextColor3 = Color3.fromRGB(200, 200, 200)
+    textButton2.TextSize = 12
+    textButton2.Font = Enum.Font.GothamBold
+    textButton2.Parent = mainFrame
+
+    local uiCorner5 = Instance.new("UICorner")
+    uiCorner5.CornerRadius = UDim.new(0, 6)
+    uiCorner5.Parent = textButton2
+
+    local uiStroke4 = Instance.new("UIStroke")
+    uiStroke4.Thickness = 1
+    uiStroke4.Color = Color3.fromRGB(110, 110, 110)
+    uiStroke4.Parent = textButton2
+
+    local v133
+    local input
+    local position11
+    local position12
+
+    local function f30(input2)
+      local v134 = input2.Position - position11
+      mainFrame.Position = UDim2.new(
+        position12.X.Scale, position12.X.Offset + v134.X, position12.Y.Scale,
+        position12.Y.Offset + v134.Y
+      )
+    end
+
+    textLabel4.InputBegan:Connect(function(input3)
+      if input3.UserInputType == Enum.UserInputType.MouseButton1
+        or input3.UserInputType == Enum.UserInputType.Touch then
+        v133 = true
+        position11 = input3.Position
+        position12 = mainFrame.Position
+        input3.Changed:Connect(function()
+          if input3.UserInputState == Enum.UserInputState.End then
+            v133 = false
+          end
+        end)
+      end
+    end)
+    textLabel4.InputChanged:Connect(function(input4)
+      if input4.UserInputType == Enum.UserInputType.MouseMovement
+        or input4.UserInputType == Enum.UserInputType.Touch then
+        input = input4
+      end
+    end)
+
+    userInputService.InputChanged:Connect(function(input5)
+      if input5 == input and v133 then
+        f30(input5)
+      end
+    end)
+    textButton.MouseButton1Click:Connect(function()
+      environment.RagebotActive = not environment.RagebotActive
+
+      if v26 then
+        v26 = nil
+      end
+
+      if environment.RagebotActive then
+        textButton.Text = "RAGEBOT: ACTIVE"
+        textButton.TextColor3 = Color3.fromRGB(0, 255, 150)
+
+        uiStroke2.Color = Color3.fromRGB(0, 255, 150)
+        frame3.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+        task.spawn(function()
+          v26 = true
+
+          while environment.RagebotActive and v26 do
+            task.wait(0.05)
+          end
+        end)
+      else
+        textButton.Text = "RAGEBOT: OFF"
+        textButton.TextColor3 = Color3.fromRGB(200, 200, 200)
+
+        uiStroke2.Color = Color3.fromRGB(130, 130, 130)
+        frame3.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+      end
+    end)
+    textButton2.MouseButton1Click:Connect(function()
+      environment.AutoReloadActive = not environment.AutoReloadActive
+
+      if environment.AutoReloadActive then
+        textButton2.Text = "AUTO RELOAD: ON"
+        textButton2.TextColor3 = Color3.fromRGB(0, 255, 150)
+        uiStroke4.Color = Color3.fromRGB(0, 255, 150)
+      else
+        textButton2.Text = "AUTO RELOAD: OFF"
+        textButton2.TextColor3 = Color3.fromRGB(200, 200, 200)
+        uiStroke4.Color = Color3.fromRGB(110, 110, 110)
+      end
+    end)
+    xiongMiaoRagebotFinalEdition = xiongMiaoRagebotFinalEdition2
+  end
+
+  xiongMiaoRagebotFinalEdition = nil
+  local window = result:CreateWindow({
+    Title = "熊喵喵",
+    Author = "监狱人生",
+    Icon = "shield",
+    Folder = "PrisonLifeCustom",
+    Size = UDim2.fromOffset(560, 620),
+    Theme = "Dark",
+    SideBarWidth = 180,
+  })
+
+  local tab = window:Tab({ Title = "狱警", Icon = "shield" })
+  tab:Toggle({
+    Title = "自动逮捕",
+    Value = false,
+    Callback = function(value37) v20.autoArrest = value37 end,
+  })
+  tab:Slider({
+    Title = "逮捕距离",
+    Value = { Min = 5, Max = 100, Default = 30 },
+    Callback = function(value38) v20.arrestDistance = value38 end,
+  })
+  tab:Toggle({
+    Title = "自动电击",
+    Value = false,
+    Callback = function(value39) v20.autoTase = value39 end,
+  })
+  tab:Slider({
+    Title = "电击距离",
+    Value = { Min = 5, Max = 100, Default = 35 },
+    Callback = function(value40) v20.taseDistance = value40 end,
+  })
+  tab:Slider({
+    Title = "循环间隔",
+    Value = { Min = 0.01, Max = 0.5, Default = 0.01 },
+    Callback = function(value41) v20.fastCycle = value41 end,
+  })
+  tab:Toggle({
+    Title = "电击传送",
+    Value = false,
+    Callback = function(value42) refs.enabled = value42 end,
+  })
+  tab:Slider({
+    Title = "电击后倒计时",
+    Value = { Min = 1, Max = 30, Default = 5 },
+    Callback = function(value43) refs.cooldown = value43 end,
+  })
+  tab:Dropdown({
+    Title = "传送可拷阵营",
+    Values = { "无", "Criminals" },
+    Value = "无",
+    Callback = function(value44) end,
+  })
+  tab:Button({
+    Title = "调试",
+    Callback = function()
+      getChildren2()
+      f25()
+      local format = string.format
+      local v135 = v24
+      local count3 = #v135.arrest
+      local v136 = v24
+      local count4 = #v136.tase
+      local v137 = v24
+      local count5 = #v137.cuff
+      local v138 = v24
+      local count6 = #v138.pickup
+      local v139 = v24
+
+      result:Notify({
+        Title = "已扫描",
+        Content = format(
+          "arrest:%d tase:%d cuff:%d pickup:%d shoot:%d hit:%d", count3, count4, count5, count6,
+          #v139.shoot, #v24.hit
+        ),
+        Duration = 4,
+      })
+    end,
+  })
+
+  local tab2 = window:Tab({ Title = "囚犯", Icon = "user" })
+  tab2:Button({
+    Title = "犯罪基地",
+    Callback = function() notify(Vector3.new(-981.62, 108.12, 2056.98), "犯罪基地") end,
+  })
+  tab2:Button({
+    Title = "警察室",
+    Callback = function() notify(Vector3.new(856.14, 102.62, 2256.75), "警察室") end,
+  })
+  tab2:Button({
+    Title = "监狱内",
+    Callback = function()
+      notify(f17({ "prison", "cell", "jail", "prisoncell", "inmate" }), "监狱内")
+    end,
+  })
+  tab2:Button({ Title = "监狱外", Callback = function() notify(f12(), "监狱外") end })
+
+  local function getPlayers4()
+    local list11 = {}
+
+    for _, value45 in ipairs(players:GetPlayers()) do
+      if value45 ~= localPlayer then
+        table.insert(list11, value45.Name)
+      end
+    end
+
+    return list11
+  end
+
+  local values = getPlayers4()
+
+  tab2:Dropdown({
+    Title = "传送玩家",
+    Values = values,
+    Value = "",
+    Callback = function(value46)
+      local findFirstChild7 = players:FindFirstChild(value46)
+
+      if findFirstChild7 and findFirstChild7.Character then
+        local v145 = findFirstChild2()
+        local humanoidRootPart14 = findFirstChild7.Character:FindFirstChild("HumanoidRootPart")
+
+        if v145 and humanoidRootPart14 then
+          v145.CFrame = CFrame.new(humanoidRootPart14.Position + Vector3.new(2, 2, 0))
+        end
+      end
+    end,
+  })
+  tab2:Toggle({
+    Title = "自动拾取",
+    Value = false,
+    Callback = function(value47) v21.enabled = value47 end,
+  })
+  tab2:Slider({
+    Title = "蓝圈半径",
+    Value = { Min = 3, Max = 40, Default = 12 },
+    Callback = function(value48) v21.radius = value48 end,
+  })
+  tab2:Toggle({
+    Title = "显示蓝圈",
+    Value = true,
+    Callback = function(value49) v21.showCircle = value49 end,
+  })
+
+  local tab3 = window:Tab({ Title = "视觉", Icon = "eye" })
+  tab3:Toggle(
+    { Title = "ESP", Value = true, Callback = function(value50) v20.esp = value50 end }
+  )
+  tab3:Toggle({
+    Title = "NPC",
+    Value = true,
+    Callback = function(value51) v20.npcEsp = value51 end,
+  })
+  tab3:Slider({
+    Title = "FOV",
+    Value = { Min = 70, Max = 150, Default = 100 },
+    Callback = function(value52)
+      v20.fov = value52
+      currentCamera.FieldOfView = value52
+    end,
+  })
+  tab3:Toggle({
+    Title = "Hitbox",
+    Value = false,
+    Callback = function(value53) v20.hitbox = value53 end,
+  })
+  tab3:Slider({
+    Title = "Hitbox倍数",
+    Value = {
+      Min = 1,
+      Max = 5,
+      Default = 2,
+      Rounding = 1,
+    },
+    Callback = function(value54) v20.hitboxScale = value54 end,
+  })
+  tab3:Toggle({
+    Title = "全亮",
+    Value = false,
+    Callback = function(value55) v20.fullbright = value55 end,
+  })
+  tab3:Toggle({
+    Title = "去雾",
+    Value = false,
+    Callback = function(value56) v20.noFog = value56 end,
+  })
+
+  local tab4 = window:Tab({ Title = "移动", Icon = "move" })
+  tab4:Toggle({
+    Title = "飞行",
+    Value = false,
+    Callback = function(value57) v20.fly = value57 end,
+  })
+  tab4:Slider({
+    Title = "飞行速度",
+    Value = { Min = 10, Max = 200, Default = 60 },
+    Callback = function(value58) v20.flySpeed = value58 end,
+  })
+  tab4:Toggle({
+    Title = "穿墙",
+    Value = false,
+    Callback = function(value59) v20.noclip = value59 end,
+  })
+  tab4:Toggle({
+    Title = "无限跳",
+    Value = false,
+    Callback = function(value60) v20.infJump = value60 end,
+  })
+  tab4:Toggle({
+    Title = "加速",
+    Value = false,
+    Callback = function(value61) v20.speed = value61 end,
+  })
+  tab4:Slider({
+    Title = "加速速度",
+    Value = { Min = 16, Max = 200, Default = 32 },
+    Callback = function(value62) v20.walkSpeed = value62 end,
+  })
+  tab4:Toggle({
+    Title = "高速旋转",
+    Value = false,
+    Callback = function(value63) v20.spin = value63 end,
+  })
+  tab4:Slider({
+    Title = "旋转速度",
+    Value = { Min = 1, Max = 100, Default = 30 },
+    Callback = function(value64) v20.spinSpeed = value64 end,
+  })
+  tab4:Toggle({
+    Title = "反布娃娃",
+    Value = false,
+    Callback = function(value65) v20.antiRagdoll = value65 end,
+  })
+  tab4:Toggle({
+    Title = "反甩飞",
+    Value = false,
+    Callback = function(value66) v20.antiFling = value66 end,
+  })
+  tab4:Toggle({
+    Title = "绕过死亡区域",
+    Value = false,
+    Callback = function(value67) v20.bypassVoid = value67 end,
+  })
+  tab4:Toggle({
+    Title = "防电击",
+    Value = false,
+    Callback = function(value68) v20.antiTase = value68 end,
+  })
+
+  local tab5 = window:Tab({ Title = "战斗", Icon = "crosshair" })
+  tab5:Toggle({
+    Title = "自瞄",
+    Value = false,
+    Callback = function(value69) v20.aimbot = value69 end,
+  })
+  tab5:Toggle({
+    Title = "锁头",
+    Value = true,
+    Callback = function(value70) v20.aimHead = value70 end,
+  })
+  tab5:Slider({
+    Title = "平滑度",
+    Value = { Min = 0.01, Max = 1, Default = 0.15 },
+    Callback = function(value71) v20.aimSmooth = value71 end,
+  })
+  tab5:Toggle({
+    Title = "无后坐力",
+    Value = false,
+    Callback = function(value72) v20.noRecoil = value72 end,
+  })
+  tab5:Toggle({
+    Title = "无扩散",
+    Value = false,
+    Callback = function(value73) v20.noSpread = value73 end,
+  })
+  tab5:Toggle({
+    Title = "子弹追踪",
+    Value = false,
+    Callback = function(value74) v22.enabled = value74 end,
+  })
+  tab5:Slider({
+    Title = "追踪 FOV",
+    Value = { Min = 30, Max = 400, Default = 150 },
+    Callback = function(value75) v22.fovRadius = value75 end,
+  })
+  tab5:Toggle({
+    Title = "显示追踪圈",
+    Value = true,
+    Callback = function(value76) v22.showCircle = value76 end,
+  })
+  tab5:Toggle({
+    Title = "显示射线",
+    Value = true,
+    Callback = function(value77) v22.showIndicator = value77 end,
+  })
+  tab5:Toggle({
+    Title = "追踪队伍检测",
+    Value = true,
+    Callback = function(value78) v22.teamCheck = value78 end,
+  })
+  tab5:Toggle({
+    Title = "追踪墙体检测",
+    Value = true,
+    Callback = function(value79) v22.wallCheck = value79 end,
+  })
+  tab5:Dropdown({
+    Title = "追踪部位",
+    Values = { "Head", "UpperTorso", "HumanoidRootPart" },
+    Value = "Head",
+    Callback = function(value80) v22.aimPart = value80 end,
+  })
+  tab5:Toggle({
+    Title = "锁定视角",
+    Value = false,
+    Callback = function(value81) f16(value81) end,
+  })
+  tab5:Button({ Title = "锁定视角", Callback = function() f16(true) end })
+  tab5:Button({ Title = "解除锁定", Callback = function() f16(false) end })
+  tab5:Button({
+    Title = "加载 Ragebot",
+    Callback = function()
+      waitForChild()
+      result:Notify({ Title = "熊喵喵 Ragebot", Content = "已打开", Duration = 2 })
+    end,
+  })
+
+  print("loaded")
+  return
+end
+
+warn("WindUI load failed:", result)
+
